@@ -1,0 +1,16 @@
+﻿@model Dependency_Injection.Models.ViewModels.HomeVM
+
+
+@*Example of injecting dependency in view*@
+@using Microsoft.Extensions.Options
+@inject IOptions<Dependency_Injection.Utility.AppSettingsClasses.WazeForecastSettings> wazeForecastSettings
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>@Model.MarketForecast</p>
+    <p>Current Market Prediction Status : @(wazeForecastSettings.Value.ForecastTrackerEnabled?"Online":"Offline")</p>
+</div>
